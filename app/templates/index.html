@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mental Health Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>🧠 Mental Health Detection</h1>
+        <p class="subtitle">AI-based text analysis using NLP</p>
+
+        <form method="POST">
+            <textarea name="text" placeholder="Type how you feel..." required>{{ user_text }}</textarea>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {{ prediction|lower }}">
+            Result: <span>{{ prediction }}</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
